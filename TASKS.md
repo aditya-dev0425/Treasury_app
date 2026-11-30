@@ -18,7 +18,7 @@
 
 ### Person A — Frontend (`/client`)
 - [ ] Initialize React + Vite project inside `/client`
-- [ ] Install and configure Tailwind CSS
+- [ ] Install and configure Tailwind CSS`
 - [ ] Install `react-router-dom` and `axios`
 - [ ] Set up basic routes (`/`, `/login`, `/register`, `/post`, `/item/:id`, `/profile`)
 - [ ] Build shared layout: Navbar (responsive) + Footer
