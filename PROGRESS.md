@@ -1,16 +1,16 @@
 # Treasury — Progress Tracker
 
-**Current Phase:** Phase 0 — Repository, Docs & Workflow Setup  
-**Last Updated:** 2026-12-11  
+**Current Phase:** Phase 1 — Project Foundation (In Progress)  
+**Last Updated:** 2026-12-13  
 
 ---
 
 ## Phase Overview
 | Phase | Status | Owner(s) | Notes |
 | :--- | :--- | :--- | :--- |
-| Phase 0: Repo, Docs & Workflow | In Progress | Aditya & Dinesh | `CONTEXT.md`, `TASKS.md`, and `PROGRESS.md` created; `.gitignore` and initial push remaining |
-| Phase 1: Project Foundation | Not Started | Aditya (`/server`), Dinesh (`/client`) | Waiting on Phase 0 push & pull |
-| Phase 2: Auth & AKGEC Verification | Not Started | Aditya & Dinesh | — |
+| Phase 0: Repo, Docs & Workflow | Completed | Aditya & Dinesh | Repo, `.gitignore`, `CONTEXT.md`, `TASKS.md`, `PROGRESS.md` live on `main` |
+| Phase 1: Project Foundation | In Progress | Aditya (`/server`), Dinesh (`/client`) | Express server, MongoDB Atlas, and `/api/health` merged; Cloudinary config remaining |
+| Phase 2: Auth & AKGEC Verification | Not Started | Aditya & Dinesh | Next up for `/server` |
 | Phase 3: Core Lost & Found | Not Started | Aditya & Dinesh | — |
 | Phase 4: In-App Chat | Not Started | Aditya & Dinesh | — |
 | Phase 5: Dashboard & Polish | Not Started | Aditya & Dinesh | — |
@@ -19,8 +19,8 @@
 ---
 
 ## Currently Working On
-- **Aditya (Backend — `/server`):** Finishing Phase 0 setup (`.gitignore`, `/client` & `/server` folders, pushing docs to `main`), then starting Phase 1 Express + MongoDB setup.
-- **Dinesh (Frontend — `/client`):** Waiting to pull initial docs from `main`, then starting Phase 1 React + Vite + Tailwind setup.
+- **Aditya (Backend — `/server`):** Starting Phase 2 (User model & AKGEC authentication) or finishing `config/cloudinary.js`.
+- **Dinesh (Frontend — `/client`):** Phase 1 React + Vite + Tailwind setup, theme toggle, and routing.
 
 ---
 
@@ -31,10 +31,11 @@
 
 ## Completed Log (Newest First)
 
+### 2026-12-13
+- **Aditya:** Built and merged `aditya/server-setup` into `main` — initialized `/server` (Node + Express with ES modules), created folder structure (`config/`, `controllers/`, `middleware/`, `models/`, `routes/`), connected MongoDB Atlas via `config/db.js`, added `.env.example`, and verified `GET /api/health` on `http://localhost:5000`.
+
 ### 2026-12-11
-- **Aditya:** Created `CONTEXT.md` (locked tech stack, AKGEC email validation, privacy-first chat, Burnt Terracotta/Forest Sage theme, schemas, API contract, and AI rules).
-- **Aditya:** Created `TASKS.md` (full Phase 0–6 roadmap split between Aditya and Dinesh).
-- **Aditya:** Created `PROGRESS.md` (this file).
+- **Aditya:** Created `CONTEXT.md`, `TASKS.md`, and `PROGRESS.md`.
 - **Aditya & Dinesh:** Created shared GitHub repository (`Treasury_app`), added collaborator, and cloned locally on both laptops.
 
 ---

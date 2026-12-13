@@ -13,10 +13,10 @@
 - [x] Add collaborator and accept invite
 - [x] Clone repository locally on both laptops
 - [x] Add `CONTEXT.md` (locked tech stack, schemas, API contract, theme, AI rules)
-- [ ] Add root `.gitignore` (`node_modules/`, `.env`, `dist/`, `.DS_Store`)
-- [ ] Add `TASKS.md` (this file) and `PROGRESS.md` (daily status log)
-- [ ] Create `/client` and `/server` folders on `main` and push initial structure
-- [ ] Both developers pull latest `main` before creating feature branches
+- [x] Add root `.gitignore` (`node_modules/`, `.env`, `dist/`, `.DS_Store`)
+- [x] Add `TASKS.md` (this file) and `PROGRESS.md` (daily status log)
+- [x] Create `/client` and `/server` folders on `main` and push initial structure
+- [x] Both developers pull latest `main` before creating feature branches
 
 ---
 
@@ -32,12 +32,12 @@
 - [ ] Build shared layout components: responsive `Navbar` (with ThemeToggle) + `Footer`
 
 ### Aditya — Backend (`/server`)
-- [ ] Initialize Node.js + Express project inside `/server`
-- [ ] Install core dependencies (`express`, `mongoose`, `cors`, `dotenv`, `bcryptjs`, `jsonwebtoken`, `multer`, `cloudinary`)
-- [ ] Create MongoDB Atlas cluster and connect via `config/db.js` using `MONGO_URI` in `.env`
+- [x] Initialize Node.js + Express project inside `/server`
+- [x] Install core dependencies (`express`, `mongoose`, `cors`, `dotenv`, `bcryptjs`, `jsonwebtoken`, `multer`, `cloudinary`)
+- [x] Create MongoDB Atlas cluster and connect via `config/db.js` using `MONGO_URI` in `.env`
 - [ ] Configure `config/cloudinary.js` with Cloudinary credentials from `.env`
-- [ ] Set up folder structure: `config/`, `models/`, `routes/`, `controllers/`, `middleware/`
-- [ ] Configure CORS, JSON body parsing, and a `GET /api/health` test route in `server.js`
+- [x] Set up folder structure: `config/`, `models/`, `routes/`, `controllers/`, `middleware/`
+- [x] Configure CORS, JSON body parsing, and a `GET /api/health` test route in `server.js`
 
 ---
 
