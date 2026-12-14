@@ -1,7 +1,7 @@
 # Treasury — Progress Tracker
 
-**Current Phase:** Phase 1 — Project Foundation (In Progress)  
-**Last Updated:** 2026-12-13  
+**Current Phase:** Phase 2 — Authentication & AKGEC Verification  
+**Last Updated:** 2026-12-14  
 
 ---
 
@@ -9,8 +9,8 @@
 | Phase | Status | Owner(s) | Notes |
 | :--- | :--- | :--- | :--- |
 | Phase 0: Repo, Docs & Workflow | Completed | Aditya & Dinesh | Repo, `.gitignore`, `CONTEXT.md`, `TASKS.md`, `PROGRESS.md` live on `main` |
-| Phase 1: Project Foundation | In Progress | Aditya (`/server`), Dinesh (`/client`) | Express server, MongoDB Atlas, and `/api/health` merged; Cloudinary config remaining |
-| Phase 2: Auth & AKGEC Verification | Not Started | Aditya & Dinesh | Next up for `/server` |
+| Phase 1: Project Foundation | In Progress | Aditya (`/server` ✅), Dinesh (`/client`) | Aditya's backend foundation is 100% complete and merged |
+| Phase 2: Auth & AKGEC Verification | In Progress | Aditya (`/server`), Dinesh (`/client`) | Next up: `User` model, `@akgec.ac.in` validation, JWT auth |
 | Phase 3: Core Lost & Found | Not Started | Aditya & Dinesh | — |
 | Phase 4: In-App Chat | Not Started | Aditya & Dinesh | — |
 | Phase 5: Dashboard & Polish | Not Started | Aditya & Dinesh | — |
@@ -19,7 +19,7 @@
 ---
 
 ## Currently Working On
-- **Aditya (Backend — `/server`):** Starting Phase 2 (User model & AKGEC authentication) or finishing `config/cloudinary.js`.
+- **Aditya (Backend — `/server`):** Starting Phase 2 (`models/User.js`, `/api/auth/register`, `/api/auth/login`, `authMiddleware.js`, `/api/auth/me`) on `aditya/auth`.
 - **Dinesh (Frontend — `/client`):** Phase 1 React + Vite + Tailwind setup, theme toggle, and routing.
 
 ---
@@ -30,6 +30,9 @@
 ---
 
 ## Completed Log (Newest First)
+
+### 2026-12-14
+- **Aditya:** Installed `cloudinary`, added `CLOUDINARY_*` keys to `.env` and `.env.example`, configured `server/config/cloudinary.js`, and merged `aditya/cloudinary-setup` into `main` (completing all Phase 1 backend tasks).
 
 ### 2026-12-13
 - **Aditya:** Built and merged `aditya/server-setup` into `main` — initialized `/server` (Node + Express with ES modules), created folder structure (`config/`, `controllers/`, `middleware/`, `models/`, `routes/`), connected MongoDB Atlas via `config/db.js`, added `.env.example`, and verified `GET /api/health` on `http://localhost:5000`.

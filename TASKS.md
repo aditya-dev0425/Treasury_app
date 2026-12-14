@@ -33,9 +33,9 @@
 
 ### Aditya — Backend (`/server`)
 - [x] Initialize Node.js + Express project inside `/server`
-- [x] Install core dependencies (`express`, `mongoose`, `cors`, `dotenv`, `bcryptjs`, `jsonwebtoken`, `multer`, `cloudinary`)
+- [ ] Install core dependencies (`express`, `mongoose`, `cors`, `dotenv`, `bcryptjs`, `jsonwebtoken`, `multer`, `cloudinary`)
 - [x] Create MongoDB Atlas cluster and connect via `config/db.js` using `MONGO_URI` in `.env`
-- [ ] Configure `config/cloudinary.js` with Cloudinary credentials from `.env`
+- [x] Configure `config/cloudinary.js` with Cloudinary credentials from `.env`
 - [x] Set up folder structure: `config/`, `models/`, `routes/`, `controllers/`, `middleware/`
 - [x] Configure CORS, JSON body parsing, and a `GET /api/health` test route in `server.js`
 
