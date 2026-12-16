@@ -26,7 +26,7 @@
 - **Frontend (`/client`):** React + Vite + Tailwind CSS, `react-router-dom`, `axios`.
 - **Backend (`/server`):** Node.js + Express.js.
 - **Database:** MongoDB Atlas with Mongoose.
-- **Authentication:** JWT (`jsonwebtoken`) + `bcryptjs`.
+- **Authentication:** JWT (`jsonwebtoken`) + `bcryptjs` + 6-digit Email OTP verification via Brevo HTTPS API.
 - **Image Uploads:** `multer` + Cloudinary.
 - **In-App Chat:** REST API endpoints for conversations/messages (with optional `socket.io` upgrade for real-time later).
 - **Hosting:** Vercel (`/client`) + Render (`/server`).
@@ -34,8 +34,9 @@
 ---
 
 ## 4. Core Business Rules
-1. **AKGEC-Only Signup:** Registration is strictly limited to college emails matching `[name][student_number]@akgec.ac.in`.
+1. **AKGEC-Only Signup + Email OTP Verification:** Registration is strictly limited to college emails matching `[name][student_number]@akgec.ac.in`.
    - Regex pattern: `/^[a-zA-Z]+[0-9]+@akgec\.ac\.in$/i`
+   - **Mandatory OTP Step:** Signing up generates and emails a 6-digit OTP (valid for 10 minutes) to the student's `@akgec.ac.in` inbox via Brevo's HTTPS API. Students **do not** receive a JWT until they verify their OTP, and unverified accounts cannot log in.
 2. **Public vs. Protected Actions:**
    - **Public (No Login):** View feed, search, filter by category/location/type/status, view item details.
    - **Protected (Login Required):** Post a Lost/Found item, start/reply in a chat, mark own item as Returned, delete own item.
@@ -58,16 +59,17 @@ Treasury_app/
 │   └── src/
 │       ├── components/     # Navbar, Footer, ItemCard, ThemeToggle, ProtectedRoute
 │       ├── context/        # AuthContext.jsx, ThemeContext.jsx
-│       ├── pages/          # Home, Login, Register, PostItem, ItemDetail, Chat, Profile
+│       ├── pages/          # Home, Login, Register (with OTP step), PostItem, ItemDetail, Chat, Profile
 │       ├── services/       # api.js (Axios instance)
 │       └── App.jsx
 └── server/                 # Owned by Aditya (Node + Express + MongoDB)
-    ├── .env                # PORT, MONGO_URI, JWT_SECRET, CLOUDINARY_*
+    ├── .env                # PORT, MONGO_URI, JWT_SECRET, CLOUDINARY_*, BREVO_API_KEY, BREVO_SENDER_EMAIL
     ├── config/             # db.js, cloudinary.js
     ├── controllers/        # authController.js, itemController.js, chatController.js
     ├── middleware/         # authMiddleware.js, uploadMiddleware.js, errorHandler.js
     ├── models/             # User.js, Item.js, Conversation.js, Message.js
     ├── routes/             # authRoutes.js, itemRoutes.js, chatRoutes.js
+    ├── utils/              # sendEmail.js (Brevo OTP helper)
     └── server.js
 ```
 
@@ -83,9 +85,13 @@ Treasury_app/
   "name": "Aditya Sharma",
   "email": "aditya2310045@akgec.ac.in",
   "passwordHash": "hashed_string",
+  "isVerified": true,
+  "otpHash": "hashed_6_digit_otp_or_null",
+  "otpExpiresAt": "ISO Date or null",
   "createdAt": "ISO Date"
 }
 ```
+*(Backend never sends `passwordHash`, `otpHash`, or `otpExpiresAt` to `/client`.)*
 
 ### Item
 ```json
@@ -131,9 +137,13 @@ Treasury_app/
 Base URL: `/api`
 
 ### Auth (`/api/auth`)
-- `POST /api/auth/register` — Validate `@akgec.ac.in` format, hash password, return `{ token, user }`.
-- `POST /api/auth/login` — Verify credentials, return `{ token, user }`.
-- `GET /api/auth/me` *(Protected)* — Return logged-in user info.
+- `POST /api/auth/register` — Body: `{ name, email, password }`. Validates `@akgec.ac.in` format, hashes password, saves user with `isVerified: false`, emails a 6-digit OTP (10-min expiry). Returns `201 { message, email }` (**no JWT yet**).
+- `POST /api/auth/verify-otp` — Body: `{ email, otp }`. Verifies the 6-digit OTP and expiry, sets `isVerified: true`, clears OTP fields, and returns `200 { token, user }`.
+- `POST /api/auth/resend-otp` — Body: `{ email }`. Generates and emails a fresh 6-digit OTP for an unverified account. Returns `200 { message }`.
+- `POST /api/auth/login` — Body: `{ email, password }`. Verifies credentials and `isVerified === true`. Returns `200 { token, user }`. If credentials are valid but `isVerified` is `false`, returns `403 { message, requiresVerification: true, email }` so `/client` can redirect the student to the OTP verification step.
+- `GET /api/auth/me` *(Protected)* — Returns logged-in user info `{ user }`.
+
+> **Frontend Auth Flow (`/client`):** Register form → on `201`, show 6-digit OTP verification step/page (with a "Resend OTP" button) → on `verify-otp` success, save JWT in `AuthContext` and log the user in. On Login, if the API returns `403` with `requiresVerification: true`, redirect to the OTP verification step and allow resending the code.
 
 ### Items (`/api/items`)
 - `GET /api/items` — Public feed. Supports query params: `?search=`, `?category=`, `?location=`, `?type=`, `?status=`.
