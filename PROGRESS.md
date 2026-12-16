@@ -1,7 +1,7 @@
 # Treasury — Progress Tracker
 
-**Current Phase:** Phase 2 — Authentication & AKGEC Verification  
-**Last Updated:** 2026-12-14  
+**Current Phase:** Phase 2 — Auth & AKGEC Verification (In Progress)  
+**Last Updated:** 2026-12-16  
 
 ---
 
@@ -9,8 +9,8 @@
 | Phase | Status | Owner(s) | Notes |
 | :--- | :--- | :--- | :--- |
 | Phase 0: Repo, Docs & Workflow | Completed | Aditya & Dinesh | Repo, `.gitignore`, `CONTEXT.md`, `TASKS.md`, `PROGRESS.md` live on `main` |
-| Phase 1: Project Foundation | In Progress | Aditya (`/server` ✅), Dinesh (`/client`) | Aditya's backend foundation is 100% complete and merged |
-| Phase 2: Auth & AKGEC Verification | In Progress | Aditya (`/server`), Dinesh (`/client`) | Next up: `User` model, `@akgec.ac.in` validation, JWT auth |
+| Phase 1: Project Foundation | Completed (`/server`) | Aditya (`/server`), Dinesh (`/client`) | Express server, MongoDB Atlas, `/api/health`, and Cloudinary config done on `/server` |
+| Phase 2: Auth & AKGEC Verification | In Progress | Aditya & Dinesh | `aditya/auth` branch active: `bcryptjs`, `jsonwebtoken`, `JWT_SECRET`, and `User.js` (with OTP fields) done; Brevo email helper + auth controllers/routes next |
 | Phase 3: Core Lost & Found | Not Started | Aditya & Dinesh | — |
 | Phase 4: In-App Chat | Not Started | Aditya & Dinesh | — |
 | Phase 5: Dashboard & Polish | Not Started | Aditya & Dinesh | — |
@@ -19,23 +19,24 @@
 ---
 
 ## Currently Working On
-- **Aditya (Backend — `/server`):** Starting Phase 2 (`models/User.js`, `/api/auth/register`, `/api/auth/login`, `authMiddleware.js`, `/api/auth/me`) on `aditya/auth`.
-- **Dinesh (Frontend — `/client`):** Phase 1 React + Vite + Tailwind setup, theme toggle, and routing.
+- **Aditya (Backend — `/server`):** Finishing Phase 2 on `aditya/auth` — Brevo OTP email helper (`utils/sendEmail.js`), `controllers/authController.js`, `middleware/authMiddleware.js`, and `routes/authRoutes.js`.
+- **Dinesh (Frontend — `/client`):** Phase 1/2 frontend setup, routing, and Auth pages.
 
 ---
 
 ## Blockers & Open Decisions
-- None right now.
+- **Auth Flow Update (Heads-up for Dinesh):** Added **6-digit Email OTP verification** to registration so students must verify ownership of their `@akgec.ac.in` inbox before receiving a JWT. This adds `POST /api/auth/verify-otp` and `POST /api/auth/resend-otp` — `CONTEXT.md` will be updated once Phase 2 is ready to merge so `/client` can include an OTP verification step after Register.
 
 ---
 
 ## Completed Log (Newest First)
 
-### 2026-12-14
-- **Aditya:** Installed `cloudinary`, added `CLOUDINARY_*` keys to `.env` and `.env.example`, configured `server/config/cloudinary.js`, and merged `aditya/cloudinary-setup` into `main` (completing all Phase 1 backend tasks).
+### 2026-12-16
+- **Aditya:** Started Phase 2 on branch `aditya/auth` — installed `bcryptjs` and `jsonwebtoken`, configured `JWT_SECRET` in `.env`/`.env.example`, created `server/models/User.js` with AKGEC email regex validation and OTP verification fields (`isVerified`, `otpHash`, `otpExpiresAt`), and finalized Brevo HTTPS API for OTP email delivery.
 
 ### 2026-12-13
 - **Aditya:** Built and merged `aditya/server-setup` into `main` — initialized `/server` (Node + Express with ES modules), created folder structure (`config/`, `controllers/`, `middleware/`, `models/`, `routes/`), connected MongoDB Atlas via `config/db.js`, added `.env.example`, and verified `GET /api/health` on `http://localhost:5000`.
+- **Aditya:** Configured Cloudinary (`server/config/cloudinary.js`).
 
 ### 2026-12-11
 - **Aditya:** Created `CONTEXT.md`, `TASKS.md`, and `PROGRESS.md`.
