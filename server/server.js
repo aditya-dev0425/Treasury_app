@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import authRoutes from "./routes/authRoutes.js";
 
 // 1. Load environment variables from server/.env FIRST so process.env works everywhere
 dotenv.config();
@@ -21,7 +22,10 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok", message: "Treasury API is running" });
 });
 
-// 6. Start listening for requests
+// 6. Auth routes — prefixes every route in authRoutes.js with /api/auth
+app.use("/api/auth", authRoutes);
+
+// 7. Start listening for requests
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
